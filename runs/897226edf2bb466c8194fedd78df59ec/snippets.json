@@ -1,0 +1,26 @@
+[
+    {
+        "id": "S001",
+        "sdk_version": "1.0",
+        "example_type": "executable",
+        "code": "create_payment(amount=100, currency='USD')"
+    },
+    {
+        "id": "S002",
+        "sdk_version": "2.0",
+        "example_type": "executable",
+        "code": "create_payment(amount=100, currency='USD')"
+    },
+    {
+        "id": "S003",
+        "sdk_version": "2.0",
+        "example_type": "executable",
+        "code": "create_payment(amount=100, currency_code='USD')"
+    },
+    {
+        "id": "S004",
+        "sdk_version": "2.0",
+        "example_type": "pseudocode",
+        "code": "create_payment(payment_details)"
+    }
+]

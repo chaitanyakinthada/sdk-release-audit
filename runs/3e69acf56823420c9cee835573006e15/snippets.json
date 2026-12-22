@@ -1,0 +1,50 @@
+[
+    {
+        "id": "S001",
+        "language": "python",
+        "sdk_version": "1.0",
+        "example_type": "executable",
+        "code": "\ncreate_payment(amount=100, currency=\"USD\")\n",
+        "documentation_reference": {
+            "file": "documentation.md",
+            "start_line": 10,
+            "end_line": 12
+        }
+    },
+    {
+        "id": "S002",
+        "language": "python",
+        "sdk_version": "2.0",
+        "example_type": "executable",
+        "code": "\ncreate_payment(amount=100, currency=\"USD\")\n",
+        "documentation_reference": {
+            "file": "documentation.md",
+            "start_line": 22,
+            "end_line": 24
+        }
+    },
+    {
+        "id": "S003",
+        "language": "python",
+        "sdk_version": "2.0",
+        "example_type": "executable",
+        "code": "\ncreate_payment(amount=100, currency_code=\"USD\")\n",
+        "documentation_reference": {
+            "file": "documentation.md",
+            "start_line": 34,
+            "end_line": 36
+        }
+    },
+    {
+        "id": "S004",
+        "language": "python",
+        "sdk_version": "2.0",
+        "example_type": "pseudocode",
+        "code": "\ncreate_payment(payment_details)\n",
+        "documentation_reference": {
+            "file": "documentation.md",
+            "start_line": 46,
+            "end_line": 48
+        }
+    }
+]

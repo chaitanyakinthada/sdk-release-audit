@@ -1,0 +1,21 @@
+{
+    "sdk_name": "PaymentSDK",
+    "versions": {
+        "1.0": {
+            "create_payment": {
+                "required_parameters": [
+                    "amount",
+                    "currency"
+                ]
+            }
+        },
+        "2.0": {
+            "create_payment": {
+                "required_parameters": [
+                    "amount",
+                    "currency_code"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,117 @@
+{
+    "sdk_name": "PaymentSDK",
+    "summary": {
+        "total_snippets": 4,
+        "valid": 2,
+        "discrepancies": 1,
+        "human_review": 1
+    },
+    "results": [
+        {
+            "snippet_id": "S001",
+            "sdk_version": "1.0",
+            "original_code": "create_payment(amount=100, currency=\"USD\")",
+            "documentation_reference": {
+                "file": "documentation.md",
+                "start_line": 6,
+                "end_line": 6
+            },
+            "method": "create_payment",
+            "status": "VALID",
+            "reason": "Parameters match SDK manifest",
+            "expected_parameters": [
+                "amount",
+                "currency"
+            ],
+            "documented_parameters": [
+                "amount",
+                "currency"
+            ],
+            "missing_parameters": [],
+            "unexpected_parameters": [],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "1.0",
+                "method": "create_payment"
+            }
+        },
+        {
+            "snippet_id": "S002",
+            "sdk_version": "2.0",
+            "original_code": "create_payment(amount=100, currency=\"USD\")",
+            "documentation_reference": {
+                "file": "documentation.md",
+                "start_line": 12,
+                "end_line": 12
+            },
+            "method": "create_payment",
+            "status": "DISCREPANCY",
+            "reason": "Method signature mismatch",
+            "expected_parameters": [
+                "amount",
+                "currency_code"
+            ],
+            "documented_parameters": [
+                "amount",
+                "currency"
+            ],
+            "missing_parameters": [
+                "currency_code"
+            ],
+            "unexpected_parameters": [
+                "currency"
+            ],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "2.0",
+                "method": "create_payment"
+            }
+        },
+        {
+            "snippet_id": "S003",
+            "sdk_version": "2.0",
+            "original_code": "create_payment(amount=100, currency_code=\"USD\")",
+            "documentation_reference": {
+                "file": "documentation.md",
+                "start_line": 18,
+                "end_line": 18
+            },
+            "method": "create_payment",
+            "status": "VALID",
+            "reason": "Parameters match SDK manifest",
+            "expected_parameters": [
+                "amount",
+                "currency_code"
+            ],
+            "documented_parameters": [
+                "amount",
+                "currency_code"
+            ],
+            "missing_parameters": [],
+            "unexpected_parameters": [],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "2.0",
+                "method": "create_payment"
+            }
+        },
+        {
+            "snippet_id": "S004",
+            "sdk_version": "2.0",
+            "original_code": "create_payment(payment_details)",
+            "documentation_reference": {
+                "file": "documentation.md",
+                "start_line": 24,
+                "end_line": 24
+            },
+            "method": null,
+            "status": "HUMAN_REVIEW",
+            "reason": "Non-executable example",
+            "expected_parameters": [],
+            "documented_parameters": [],
+            "missing_parameters": [],
+            "unexpected_parameters": [],
+            "source_reference": null
+        }
+    ]
+}

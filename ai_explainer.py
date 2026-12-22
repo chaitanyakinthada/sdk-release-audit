@@ -24,6 +24,20 @@ RESPONSE_SCHEMA = {
     "additionalProperties": False
 }
 
+def generate_evidence_summary(issue):
+
+    expected = ", ".join(issue["expected_parameters"])
+    documented = ", ".join(issue["documented_parameters"])
+    missing = ", ".join(issue["missing_parameters"])
+    unexpected = ", ".join(issue["unexpected_parameters"])
+
+    return (
+        f"SDK version {issue['sdk_version']} "
+        f"requires the following parameters: {expected}. "
+        f"The documentation uses: {documented}. "
+        f"Missing required parameters: {missing or 'None'}. "
+        f"Unexpected parameters: {unexpected or 'None'}."
+    )
 
 # Function to explain a discrepancy
 def explain_issue(issue):
@@ -113,7 +127,17 @@ for issue in report["results"]:
         print("Analyzing:", issue["snippet_id"])
 
         try:
-            issue["ai_analysis"] = explain_issue(issue)
+            ai_result = explain_issue(issue)
+
+            # Preserve original AI explanation for debugging
+            ai_result["model_explanation"] = ai_result["explanation"]
+
+            # Use deterministic evidence for the factual explanation
+            ai_result["explanation"] = generate_evidence_summary(issue)
+
+            ai_result["explanation_source"] = "deterministic_engine"
+
+            issue["ai_analysis"] = ai_result
             issue["ai_status"] = "GENERATED"
 
         except (

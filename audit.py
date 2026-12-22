@@ -20,6 +20,7 @@ def audit_snippet(snippet):
         "snippet_id": snippet["id"],
         "sdk_version": version,
         "original_code": snippet["code"],
+        "documentation_reference": snippet.get("documentation_reference"),
         "method": None,
         "status": "HUMAN_REVIEW",
         "reason": None,

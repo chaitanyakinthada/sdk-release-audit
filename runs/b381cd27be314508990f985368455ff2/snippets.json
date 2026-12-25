@@ -1,0 +1,98 @@
+[
+    {
+        "id": "S001",
+        "language": "python",
+        "sdk_version": "3.0",
+        "example_type": "executable",
+        "code": "get_forecast(location=\"Atlanta\", days=5)",
+        "documentation_reference": {
+            "file": "weather_sdk_documentation.md",
+            "start_line": 10,
+            "end_line": 10
+        }
+    },
+    {
+        "id": "S002",
+        "language": "python",
+        "sdk_version": "4.0",
+        "example_type": "executable",
+        "code": "get_forecast(location=\"Seattle\", days=7)",
+        "documentation_reference": {
+            "file": "weather_sdk_documentation.md",
+            "start_line": 18,
+            "end_line": 18
+        }
+    },
+    {
+        "id": "S003",
+        "language": "python",
+        "sdk_version": "4.0",
+        "example_type": "executable",
+        "code": "get_conditions(location=\"Denver\")",
+        "documentation_reference": {
+            "file": "weather_sdk_documentation.md",
+            "start_line": 26,
+            "end_line": 26
+        }
+    },
+    {
+        "id": "S004",
+        "language": "python",
+        "sdk_version": "4.0",
+        "example_type": "executable",
+        "code": "subscribe_alerts(region=\"Florida\", email=\"alerts@example.com\", frequency=\"daily\")",
+        "documentation_reference": {
+            "file": "weather_sdk_documentation.md",
+            "start_line": 34,
+            "end_line": 34
+        }
+    },
+    {
+        "id": "S005",
+        "language": "python",
+        "sdk_version": "4.0",
+        "example_type": "executable",
+        "code": "get_forecast(location=\"Boston\", forecast_days=10)",
+        "documentation_reference": {
+            "file": "weather_sdk_documentation.md",
+            "start_line": 42,
+            "end_line": 42
+        }
+    },
+    {
+        "id": "S006",
+        "language": "python",
+        "sdk_version": "4.0",
+        "example_type": "executable",
+        "code": "get_conditions(location=\"Chicago\", units=\"metric\")",
+        "documentation_reference": {
+            "file": "weather_sdk_documentation.md",
+            "start_line": 50,
+            "end_line": 50
+        }
+    },
+    {
+        "id": "S007",
+        "language": "python",
+        "sdk_version": "4.0",
+        "example_type": "pseudocode",
+        "code": "subscribe_alerts(alert_configuration)",
+        "documentation_reference": {
+            "file": "weather_sdk_documentation.md",
+            "start_line": 58,
+            "end_line": 58
+        }
+    },
+    {
+        "id": "S008",
+        "language": "python",
+        "sdk_version": "9.0",
+        "example_type": "executable",
+        "code": "get_forecast(location=\"Miami\", forecast_days=3)",
+        "documentation_reference": {
+            "file": "weather_sdk_documentation.md",
+            "start_line": 66,
+            "end_line": 66
+        }
+    }
+]

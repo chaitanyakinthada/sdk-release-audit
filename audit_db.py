@@ -117,3 +117,59 @@ if __name__ == "__main__":
     init_db()
 
     print("SDKGuard database initialized!")
+
+
+
+def save_review(audit_id, snippet_id, decision):
+
+    if decision not in ("APPROVED", "REJECTED"):
+        raise ValueError("Invalid review decision")
+
+    with closing(sqlite3.connect(DB_PATH)) as conn:
+
+        with conn:
+
+            conn.execute("BEGIN IMMEDIATE")
+
+            row = conn.execute(
+                "SELECT report FROM audits WHERE audit_id = ?",
+                (audit_id,)
+            ).fetchone()
+
+            if row is None:
+                raise KeyError("Audit not found")
+
+            report = json.loads(row[0])
+
+            finding = next(
+                (
+                    item for item in report["results"]
+                    if item["snippet_id"] == snippet_id
+                ),
+                None
+            )
+
+            if finding is None:
+                raise KeyError("Snippet not found")
+
+            if finding["status"] != "DISCREPANCY":
+                raise ValueError("Only discrepancies can be reviewed here")
+
+            if finding.get("validation", {}).get("status") != "PASSED":
+                raise ValueError("Correction has not passed validation")
+
+            finding["human_review"] = {
+                "status": decision,
+                "reviewed_at": datetime.now(timezone.utc).isoformat()
+            }
+
+            conn.execute(
+                "UPDATE audits SET report = ? WHERE audit_id = ?",
+                (json.dumps(report), audit_id)
+            )
+
+            return {
+                "audit_id": audit_id,
+                "status": "completed",
+                "report": report
+            }

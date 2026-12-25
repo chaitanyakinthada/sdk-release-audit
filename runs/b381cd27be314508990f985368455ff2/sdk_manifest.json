@@ -1,0 +1,44 @@
+{
+    "sdk_name": "SkyCastSDK",
+    "versions": {
+        "3.0": {
+            "get_forecast": {
+                "required_parameters": [
+                    "location",
+                    "days"
+                ]
+            },
+            "get_conditions": {
+                "required_parameters": [
+                    "location"
+                ]
+            },
+            "subscribe_alerts": {
+                "required_parameters": [
+                    "region",
+                    "email"
+                ]
+            }
+        },
+        "4.0": {
+            "get_forecast": {
+                "required_parameters": [
+                    "location",
+                    "forecast_days"
+                ]
+            },
+            "get_conditions": {
+                "required_parameters": [
+                    "location",
+                    "units"
+                ]
+            },
+            "subscribe_alerts": {
+                "required_parameters": [
+                    "region",
+                    "email"
+                ]
+            }
+        }
+    }
+}

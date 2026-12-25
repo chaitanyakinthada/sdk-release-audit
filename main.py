@@ -5,7 +5,13 @@ import subprocess
 
 from pathlib import Path
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
-from audit_db import init_db, save_audit, list_audits, get_audit
+from audit_db import (
+    init_db,
+    save_audit,
+    list_audits,
+    get_audit,
+    save_review
+)
 
 from run_audit import run_pipeline, validate_inputs
 from extract_snippets import extract_snippets
@@ -200,3 +206,32 @@ def audit_details(audit_id: str):
         )
 
     return audit
+
+@app.post("/api/audits/{audit_id}/reviews/{snippet_id}")
+def review_snippet(
+    audit_id: str,
+    snippet_id: str,
+    decision: str = Form(...)
+):
+
+    try:
+
+        return save_review(
+            audit_id,
+            snippet_id,
+            decision
+        )
+
+    except KeyError as e:
+
+        raise HTTPException(
+            status_code=404,
+            detail=str(e)
+        )
+
+    except ValueError as e:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )

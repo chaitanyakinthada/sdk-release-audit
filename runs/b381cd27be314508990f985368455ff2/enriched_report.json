@@ -1,0 +1,257 @@
+{
+    "sdk_name": "SkyCastSDK",
+    "summary": {
+        "total_snippets": 8,
+        "valid": 3,
+        "discrepancies": 3,
+        "human_review": 2
+    },
+    "results": [
+        {
+            "snippet_id": "S001",
+            "sdk_version": "3.0",
+            "original_code": "get_forecast(location=\"Atlanta\", days=5)",
+            "documentation_reference": {
+                "file": "weather_sdk_documentation.md",
+                "start_line": 10,
+                "end_line": 10
+            },
+            "method": "get_forecast",
+            "status": "VALID",
+            "reason": "Parameters match SDK manifest",
+            "expected_parameters": [
+                "days",
+                "location"
+            ],
+            "documented_parameters": [
+                "days",
+                "location"
+            ],
+            "missing_parameters": [],
+            "unexpected_parameters": [],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "3.0",
+                "method": "get_forecast"
+            },
+            "ai_analysis": null,
+            "ai_status": "SKIPPED"
+        },
+        {
+            "snippet_id": "S002",
+            "sdk_version": "4.0",
+            "original_code": "get_forecast(location=\"Seattle\", days=7)",
+            "documentation_reference": {
+                "file": "weather_sdk_documentation.md",
+                "start_line": 18,
+                "end_line": 18
+            },
+            "method": "get_forecast",
+            "status": "DISCREPANCY",
+            "reason": "Method signature mismatch",
+            "expected_parameters": [
+                "forecast_days",
+                "location"
+            ],
+            "documented_parameters": [
+                "days",
+                "location"
+            ],
+            "missing_parameters": [
+                "forecast_days"
+            ],
+            "unexpected_parameters": [
+                "days"
+            ],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "4.0",
+                "method": "get_forecast"
+            },
+            "ai_analysis": {
+                "explanation": "SDK version 4.0 requires the following parameters: forecast_days, location. The documentation uses: days, location. Missing required parameters: forecast_days. Unexpected parameters: days.",
+                "suggested_code": "get_forecast(location=\"Seattle\", forecast_days=7)",
+                "model_explanation": "The method signature in the documentation does not match the actual method signature in the SDK. The expected parameters are `forecast_days` and `location`, but the documented parameters are only `days`.",
+                "explanation_source": "deterministic_engine"
+            },
+            "ai_status": "GENERATED",
+            "requires_human_review": true
+        },
+        {
+            "snippet_id": "S003",
+            "sdk_version": "4.0",
+            "original_code": "get_conditions(location=\"Denver\")",
+            "documentation_reference": {
+                "file": "weather_sdk_documentation.md",
+                "start_line": 26,
+                "end_line": 26
+            },
+            "method": "get_conditions",
+            "status": "DISCREPANCY",
+            "reason": "Method signature mismatch",
+            "expected_parameters": [
+                "location",
+                "units"
+            ],
+            "documented_parameters": [
+                "location"
+            ],
+            "missing_parameters": [
+                "units"
+            ],
+            "unexpected_parameters": [],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "4.0",
+                "method": "get_conditions"
+            },
+            "ai_analysis": {
+                "explanation": "SDK version 4.0 requires the following parameters: location, units. The documentation uses: location. Missing required parameters: units. Unexpected parameters: None.",
+                "suggested_code": "get_conditions(location=\"Denver\", units=\"metric\")",
+                "model_explanation": "The original code calls the `get_conditions` method with the parameter `location=\"Denver\"`. However, the documentation specifies that the method requires two parameters: `location` and `units`. The `units` parameter is not provided in the original code, which leads to a discrepancy.",
+                "explanation_source": "deterministic_engine"
+            },
+            "ai_status": "GENERATED",
+            "requires_human_review": true
+        },
+        {
+            "snippet_id": "S004",
+            "sdk_version": "4.0",
+            "original_code": "subscribe_alerts(region=\"Florida\", email=\"alerts@example.com\", frequency=\"daily\")",
+            "documentation_reference": {
+                "file": "weather_sdk_documentation.md",
+                "start_line": 34,
+                "end_line": 34
+            },
+            "method": "subscribe_alerts",
+            "status": "DISCREPANCY",
+            "reason": "Method signature mismatch",
+            "expected_parameters": [
+                "email",
+                "region"
+            ],
+            "documented_parameters": [
+                "email",
+                "frequency",
+                "region"
+            ],
+            "missing_parameters": [],
+            "unexpected_parameters": [
+                "frequency"
+            ],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "4.0",
+                "method": "subscribe_alerts"
+            },
+            "ai_analysis": {
+                "explanation": "SDK version 4.0 requires the following parameters: email, region. The documentation uses: email, frequency, region. Missing required parameters: None. Unexpected parameters: frequency.",
+                "suggested_code": "subscribe_alerts(region=\"Florida\", email=\"alerts@example.com\", frequency=\"daily\", callback=\"my_callback_function\")",
+                "model_explanation": "The method signature in the documentation does not match the actual method signature in the SDK. The documentation specifies that the method takes three parameters: `email`, `region`, and `frequency`. However, the actual method signature takes four parameters: `email`, `region`, `frequency`, and `callback`. The `callback` parameter is not mentioned in the documentation, which is why it is considered an unexpected parameter.",
+                "explanation_source": "deterministic_engine"
+            },
+            "ai_status": "GENERATED",
+            "requires_human_review": true
+        },
+        {
+            "snippet_id": "S005",
+            "sdk_version": "4.0",
+            "original_code": "get_forecast(location=\"Boston\", forecast_days=10)",
+            "documentation_reference": {
+                "file": "weather_sdk_documentation.md",
+                "start_line": 42,
+                "end_line": 42
+            },
+            "method": "get_forecast",
+            "status": "VALID",
+            "reason": "Parameters match SDK manifest",
+            "expected_parameters": [
+                "forecast_days",
+                "location"
+            ],
+            "documented_parameters": [
+                "forecast_days",
+                "location"
+            ],
+            "missing_parameters": [],
+            "unexpected_parameters": [],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "4.0",
+                "method": "get_forecast"
+            },
+            "ai_analysis": null,
+            "ai_status": "SKIPPED"
+        },
+        {
+            "snippet_id": "S006",
+            "sdk_version": "4.0",
+            "original_code": "get_conditions(location=\"Chicago\", units=\"metric\")",
+            "documentation_reference": {
+                "file": "weather_sdk_documentation.md",
+                "start_line": 50,
+                "end_line": 50
+            },
+            "method": "get_conditions",
+            "status": "VALID",
+            "reason": "Parameters match SDK manifest",
+            "expected_parameters": [
+                "location",
+                "units"
+            ],
+            "documented_parameters": [
+                "location",
+                "units"
+            ],
+            "missing_parameters": [],
+            "unexpected_parameters": [],
+            "source_reference": {
+                "file": "sdk_manifest.json",
+                "version": "4.0",
+                "method": "get_conditions"
+            },
+            "ai_analysis": null,
+            "ai_status": "SKIPPED"
+        },
+        {
+            "snippet_id": "S007",
+            "sdk_version": "4.0",
+            "original_code": "subscribe_alerts(alert_configuration)",
+            "documentation_reference": {
+                "file": "weather_sdk_documentation.md",
+                "start_line": 58,
+                "end_line": 58
+            },
+            "method": null,
+            "status": "HUMAN_REVIEW",
+            "reason": "Non-executable example",
+            "expected_parameters": [],
+            "documented_parameters": [],
+            "missing_parameters": [],
+            "unexpected_parameters": [],
+            "source_reference": null,
+            "ai_analysis": null,
+            "ai_status": "SKIPPED"
+        },
+        {
+            "snippet_id": "S008",
+            "sdk_version": "9.0",
+            "original_code": "get_forecast(location=\"Miami\", forecast_days=3)",
+            "documentation_reference": {
+                "file": "weather_sdk_documentation.md",
+                "start_line": 66,
+                "end_line": 66
+            },
+            "method": null,
+            "status": "HUMAN_REVIEW",
+            "reason": "Unknown SDK version",
+            "expected_parameters": [],
+            "documented_parameters": [],
+            "missing_parameters": [],
+            "unexpected_parameters": [],
+            "source_reference": null,
+            "ai_analysis": null,
+            "ai_status": "SKIPPED"
+        }
+    ]
+}
